@@ -1,3 +1,5 @@
+import { CyclotronEnvironment } from './cyclotron.js';
+
 export const GAME_STATES = {
   MENU: 'MENU',
   PLAYING: 'PLAYING',
@@ -26,6 +28,11 @@ export class GameEngine {
     this.gameUI = gameUI;
     this.state = GAME_STATES.MENU;
     this.gameState = createInitialGameState(1);
+    this.cyclotron = new CyclotronEnvironment(
+      this.gameCanvas.logicalWidth / 2,
+      this.gameCanvas.logicalHeight / 2,
+      1
+    );
 
     this._rafId = null;
     this._lastTimestamp = 0;
@@ -63,6 +70,11 @@ export class GameEngine {
 
   startNewGame(level = 1) {
     this.gameState = createInitialGameState(level);
+    this.cyclotron = new CyclotronEnvironment(
+      this.gameCanvas.logicalWidth / 2,
+      this.gameCanvas.logicalHeight / 2,
+      level
+    );
     this.state = GAME_STATES.PLAYING;
     this.gameUI.updateHUD(this.gameState);
   }
@@ -72,6 +84,7 @@ export class GameEngine {
       return;
     }
     this.gameState.elapsedTime += dt;
+    this.cyclotron.update(dt);
   }
 
   render() {
@@ -99,22 +112,7 @@ export class GameEngine {
     }
 
     if (this.state === GAME_STATES.PLAYING) {
-      const cx = w / 2;
-      const cy = h / 2;
-      ctx.strokeStyle = '#2dd4bf';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 110, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 20px "Segoe UI", system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`ENGINE ACTIVE // ${this.gameState.levelLabel}`, cx, cy - 8);
-
-      ctx.fillStyle = '#7dd3fc';
-      ctx.font = '400 14px "Segoe UI", system-ui, sans-serif';
-      ctx.fillText(`Elapsed: ${this.gameState.elapsedTime.toFixed(2)}s`, cx, cy + 20);
+      this.cyclotron.render(ctx);
     } else {
       this.gameCanvas.renderInitScreen();
     }
