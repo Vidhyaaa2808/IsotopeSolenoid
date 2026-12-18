@@ -1,4 +1,5 @@
 import { CyclotronEnvironment } from './cyclotron.js';
+import { RhythmController } from './rhythm.js';
 
 export const GAME_STATES = {
   MENU: 'MENU',
@@ -33,6 +34,7 @@ export class GameEngine {
       this.gameCanvas.logicalHeight / 2,
       1
     );
+    this.rhythm = new RhythmController(1);
 
     this._rafId = null;
     this._lastTimestamp = 0;
@@ -84,8 +86,13 @@ export class GameEngine {
   }
 
   _triggerPulse(unitIndex) {
+    const rhythmResult = this.rhythm.evaluatePulse();
     const result = this.cyclotron.pulseUnit(unitIndex);
-    if (result.unlocked) {
+    if (result.unlocked && rhythmResult.onBeat) {
+      this.gameState.locksUnlocked = this.cyclotron.pinLocks.getUnlockedCount();
+      this.gameUI.updateHUD(this.gameState);
+    } else if (result.unlocked && !rhythmResult.onBeat) {
+      // Keep lock progress synced even if actuated off-beat; rhythm streak resets
       this.gameState.locksUnlocked = this.cyclotron.pinLocks.getUnlockedCount();
       this.gameUI.updateHUD(this.gameState);
     }
@@ -114,6 +121,7 @@ export class GameEngine {
       this.gameCanvas.logicalHeight / 2,
       level
     );
+    this.rhythm = new RhythmController(level);
     this.state = GAME_STATES.PLAYING;
     this.gameUI.updateHUD(this.gameState);
   }
@@ -124,6 +132,7 @@ export class GameEngine {
     }
     this.gameState.elapsedTime += dt;
     this.cyclotron.update(dt);
+    this.rhythm.update(dt);
   }
 
   render() {
@@ -152,6 +161,7 @@ export class GameEngine {
 
     if (this.state === GAME_STATES.PLAYING) {
       this.cyclotron.render(ctx);
+      this.rhythm.render(ctx, w / 2, h / 2, h);
     } else {
       this.gameCanvas.renderInitScreen();
     }
