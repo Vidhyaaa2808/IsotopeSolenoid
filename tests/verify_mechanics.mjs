@@ -70,4 +70,17 @@ assert.notEqual(particles4.trails[0].orbitRadius, particles4.trails[1].orbitRadi
 prog.completeLevel(4);
 assert.equal(prog.isUnlocked(5), true, 'Level 5 should unlock after completing Level 4');
 
-console.log('ALL MECHANIC TESTS PASSED');
+// 9. Level 5 layout, particles, rhythm, and completion
+const cyclo5 = new CyclotronEnvironment(640, 360, 5);
+assert.equal(cyclo5.solenoidUnits.length, 8, 'Level 5 should have 8 solenoid units');
+assert.equal(cyclo5.pinLocks.locks.length, 8, 'Level 5 should have 8 pin-locks');
+const particles5 = new ParticleTrailSystem(640, 360, 5);
+assert.equal(particles5.trails.length, 6, 'Level 5 should have 6 dual-orbit trails');
+const rhythm5 = new RhythmController(5);
+assert.equal(rhythm5.beatInterval, 0.85);
+assert.equal(rhythm5.windowHalf, 0.20);
+prog.completeLevel(5);
+assert.equal(prog.isCompleted(5), true);
+assert.equal(prog.getNextLevel(5), 1);
+
+console.log('ALL 5-LEVEL MECHANIC TESTS PASSED');
