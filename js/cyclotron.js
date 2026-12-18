@@ -1,3 +1,5 @@
+import { MagneticPlunger } from './plunger.js';
+
 export class CyclotronEnvironment {
   constructor(centerX, centerY, level = 1) {
     this.centerX = centerX;
@@ -22,6 +24,7 @@ export class CyclotronEnvironment {
         y: this.centerY + Math.sin(angle) * radius,
         radius: 28,
         coilCount: 3,
+        plunger: new MagneticPlunger(`SOL-${i + 1}`),
       });
     }
     return units;
@@ -29,6 +32,16 @@ export class CyclotronEnvironment {
 
   update(dt) {
     this.fieldRotation = (this.fieldRotation + dt * 0.35) % (Math.PI * 2);
+    for (const unit of this.solenoidUnits) {
+      unit.plunger.update(dt);
+    }
+  }
+
+  pulseUnit(index) {
+    const unit = this.solenoidUnits[index];
+    if (!unit) return false;
+    unit.plunger.triggerPulse();
+    return true;
   }
 
   render(ctx) {
@@ -103,7 +116,7 @@ export class CyclotronEnvironment {
     ctx.stroke();
 
     // Magnetic coils
-    ctx.strokeStyle = '#2dd4bf';
+    ctx.strokeStyle = unit.plunger.active ? '#5eead4' : '#2dd4bf';
     ctx.lineWidth = 2;
     for (let i = -1; i <= 1; i++) {
       const y = i * 10;
@@ -112,6 +125,9 @@ export class CyclotronEnvironment {
       ctx.lineTo(16, y);
       ctx.stroke();
     }
+
+    // Magnetic plunger
+    unit.plunger.render(ctx);
 
     ctx.restore();
 
