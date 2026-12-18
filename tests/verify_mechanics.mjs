@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import { HalfLifeEnergySystem } from '../js/energy.js';
+import { PulseResourceManager } from '../js/resources.js';
+import { FrictionController, FRICTION_STATES } from '../js/friction.js';
+import { CyclotronEnvironment } from '../js/cyclotron.js';
+import { RhythmController } from '../js/rhythm.js';
+import { ParticleTrailSystem } from '../js/particles.js';
+
+// 1. Half-life energy decay
+const energy = new HalfLifeEnergySystem({ maxEnergy: 100, halfLifeSeconds: 10 });
+energy.update(10);
+assert.ok(Math.abs(energy.energy - 50) < 0.01, 'Energy should halve after one half-life');
+assert.equal(energy.consume(20), true);
+assert.equal(energy.consume(40), false);
+energy.restore(10);
+assert.ok(Math.abs(energy.energy - 40) < 0.01);
+
+// 2. Pulse resource management
+const res = new PulseResourceManager({ maxPulses: 2, rechargeInterval: 2.0 });
+assert.equal(res.consumePulse(), true);
+assert.equal(res.consumePulse(), true);
+assert.equal(res.consumePulse(), false, 'Should block pulse when 0 available');
+res.update(2.0);
+assert.equal(res.pulses, 1, 'Should recharge 1 pulse after interval');
+
+// 3. Friction mechanics
+const friction = new FrictionController();
+assert.equal(friction.state, FRICTION_STATES.HIGH);
+assert.equal(friction.toggle(), FRICTION_STATES.ZERO);
+assert.equal(friction.getRingSpeedMultiplier(), 3.2);
+assert.equal(friction.getRechargeMultiplier(), 1.35);
+
+// 4. Solenoid alignment & pin-lock actuation
+const cyclo = new CyclotronEnvironment(640, 360, 1);
+assert.equal(cyclo.solenoidUnits.length, 4);
+// Unit 0 starts misaligned (+1)
+assert.equal(cyclo.pulseUnit(0).unlocked, false, 'Misaligned unit must not unlock pin-lock');
+cyclo.rotateUnit(0, -1);
+assert.equal(cyclo.isUnitAligned(0), true);
+assert.equal(cyclo.pulseUnit(0).unlocked, true, 'Aligned unit must unlock pin-lock');
+
+// 5. Rhythm controller
+const rhythm = new RhythmController(1);
+assert.equal(rhythm.isInWindow(), true);
+const evalOn = rhythm.evaluatePulse();
+assert.equal(evalOn.onBeat, true);
+assert.equal(evalOn.streak, 1);
+
+// 6. Particle trail collision
+const particles = new ParticleTrailSystem(640, 360, 1);
+const headAngle = particles.trails[0].angle;
+assert.equal(particles.isRouteBlocked(headAngle), true, 'Should detect route blocked at trail head');
+
+console.log('ALL PHASE 19 MECHANIC TESTS PASSED');
