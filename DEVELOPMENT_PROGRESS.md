@@ -16,7 +16,22 @@
 - **Phase 13 — Decaying Particle Trails:** Completed
 - **Phase 14 — Sprite Collision and Route Blocking:** Completed
 - **Phase 15 — Level 1: Controlled Tutorial:** Completed
-- **Phase 16 — Level 2: High-Pressure Finale:** Pending
+- **Phase 16 — Level 2: High-Pressure Finale:** Completed
+- **Phase 17 — Game States and Progression:** Pending
+
+## Phase 16: Level 2: High-Pressure Finale
+- **Implemented Functionality:**
+  - Configured Level 2 (`High-Pressure Finale`) with 6 solenoid units, 6 pin-locks, 4 active moving decaying particle trails (`0s` delay), `25s` half-life decay, `0.22s` rhythm window, and `4.2s` pulse recharge.
+  - Added Level 2 finale objective banner in `js/levels.js` prompting players to alternate `[F]` Zero-Friction for faster pulse recharge.
+- **Files Changed:**
+  - `js/levels.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-16: Level 2 Finale`
+- **Next Phase:**
+  - Phase 17 — Game States and Progression
 
 ## Phase 15: Level 1: Controlled Tutorial
 - **Implemented Functionality:**
