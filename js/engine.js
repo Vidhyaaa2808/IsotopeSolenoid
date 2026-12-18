@@ -2,6 +2,7 @@ import { CyclotronEnvironment } from './cyclotron.js';
 import { RhythmController } from './rhythm.js';
 import { HalfLifeEnergySystem } from './energy.js';
 import { PulseResourceManager } from './resources.js';
+import { FrictionController } from './friction.js';
 
 export const GAME_STATES = {
   MENU: 'MENU',
@@ -39,6 +40,7 @@ export class GameEngine {
     this.rhythm = new RhythmController(1);
     this.energySystem = new HalfLifeEnergySystem({ halfLifeSeconds: 35 });
     this.resourceManager = new PulseResourceManager({ maxPulses: 6, rechargeInterval: 3.5 });
+    this.friction = new FrictionController();
 
     this._rafId = null;
     this._lastTimestamp = 0;
@@ -114,6 +116,9 @@ export class GameEngine {
       this.cyclotron.selectUnit((this.cyclotron.selectedIndex + 1) % count);
     } else if (key === ' ' || key === 'Enter') {
       this._triggerPulse(this.cyclotron.selectedIndex);
+    } else if (key === 'f' || key === 'F') {
+      this.gameState.frictionState = this.friction.toggle();
+      this.gameUI.updateHUD(this.gameState);
     } else if (key >= '1' && key <= String(count)) {
       this.cyclotron.selectUnit(Number(key) - 1);
     }
@@ -134,6 +139,7 @@ export class GameEngine {
       maxPulses: 6,
       rechargeInterval: level === 1 ? 3.5 : 4.2,
     });
+    this.friction = new FrictionController();
     this.state = GAME_STATES.PLAYING;
     this.gameUI.updateHUD(this.gameState);
   }
@@ -143,10 +149,10 @@ export class GameEngine {
       return;
     }
     this.gameState.elapsedTime += dt;
-    this.cyclotron.update(dt);
+    this.cyclotron.update(dt * this.friction.getRingSpeedMultiplier());
     this.rhythm.update(dt);
     this.energySystem.update(dt);
-    this.resourceManager.update(dt);
+    this.resourceManager.update(dt * this.friction.getRechargeMultiplier());
     this.gameState.pulses = this.resourceManager.pulses;
     this.gameState.energyPct = this.energySystem.getPercentage();
     this.gameUI.updateHUD(this.gameState);
@@ -184,6 +190,7 @@ export class GameEngine {
       this.cyclotron.render(ctx);
       this.rhythm.render(ctx, w / 2, h / 2, h);
       this.resourceManager.render(ctx, h);
+      this.friction.render(ctx, w, h);
     } else {
       this.gameCanvas.renderInitScreen();
     }

@@ -12,7 +12,24 @@
 - **Phase 09 — Rhythmic Activation Mechanics:** Completed
 - **Phase 10 — Half-Life Energy System:** Completed
 - **Phase 11 — Pulse-Driven Resource Management:** Completed
-- **Phase 12 — Room Friction Mechanics:** Pending
+- **Phase 12 — Room Friction Mechanics:** Completed
+- **Phase 13 — Decaying Particle Trails:** Pending
+
+## Phase 12: Room Friction Mechanics
+- **Implemented Functionality:**
+  - Created `FrictionController` (`js/friction.js`) with `HIGH` and `ZERO` friction states.
+  - Added `F` key toggle in `GameEngine.handleKeyDown()` (`js/engine.js`) with live HUD updates.
+  - Integrated friction multipliers into cyclotron ring speed (`3.2x` in `ZERO`) and pulse recharge rate (`1.35x` in `ZERO`), plus canvas border & badge indicators.
+- **Files Changed:**
+  - `js/friction.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-12: Friction Mechanics`
+- **Next Phase:**
+  - Phase 13 — Decaying Particle Trails
 
 ## Phase 11: Pulse-Driven Resource Management
 - **Implemented Functionality:**
