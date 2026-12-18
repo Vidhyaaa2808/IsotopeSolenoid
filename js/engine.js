@@ -101,6 +101,19 @@ export class GameEngine {
     if (!this.resourceManager.consumePulse()) {
       return;
     }
+    const unit = this.cyclotron.solenoidUnits[unitIndex];
+    if (unit && this.particles.isRouteBlocked(unit.angle)) {
+      this.cyclotron.pulseUnit(unitIndex); // plunger fires but hits trail
+      this.energySystem.consume(12);
+      this.rhythm.lastFeedback = 'ROUTE BLOCKED';
+      this.rhythm.lastSuccess = false;
+      this.rhythm.feedbackTimer = 0.9;
+      this.gameState.pulses = this.resourceManager.pulses;
+      this.gameState.energyPct = this.energySystem.getPercentage();
+      this.gameUI.updateHUD(this.gameState);
+      return;
+    }
+
     const rhythmResult = this.rhythm.evaluatePulse();
     const result = this.cyclotron.pulseUnit(unitIndex);
     if (result.unlocked && rhythmResult.onBeat) {

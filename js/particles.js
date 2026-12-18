@@ -37,6 +37,23 @@ export class ParticleTrailSystem {
     }
   }
 
+  isRouteBlocked(unitAngle) {
+    const normUnit = ((unitAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const tolerance = 0.12;
+    for (const trail of this.trails) {
+      if (!trail.active) continue;
+      const head = ((trail.angle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const tail = ((head - trail.arcLength) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      if (tail <= head) {
+        if (normUnit >= tail - tolerance && normUnit <= head + tolerance) return true;
+      } else {
+        // Wrap-around 0 / 2PI
+        if (normUnit >= tail - tolerance || normUnit <= head + tolerance) return true;
+      }
+    }
+    return false;
+  }
+
   render(ctx) {
     for (const trail of this.trails) {
       const decayRatio = Math.max(0.2, trail.life / trail.maxLife);

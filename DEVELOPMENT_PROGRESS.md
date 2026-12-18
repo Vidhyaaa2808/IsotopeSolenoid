@@ -14,7 +14,23 @@
 - **Phase 11 — Pulse-Driven Resource Management:** Completed
 - **Phase 12 — Room Friction Mechanics:** Completed
 - **Phase 13 — Decaying Particle Trails:** Completed
-- **Phase 14 — Sprite Collision and Route Blocking:** Pending
+- **Phase 14 — Sprite Collision and Route Blocking:** Completed
+- **Phase 15 — Level 1: Controlled Tutorial:** Pending
+
+## Phase 14: Sprite Collision and Route Blocking
+- **Implemented Functionality:**
+  - Added angular/arc collision detection (`isRouteBlocked(unitAngle)`) in `ParticleTrailSystem` (`js/particles.js`) with wrap-around handling and fair tolerance (`0.12 rad`).
+  - Connected route-blocking checks to `GameEngine._triggerPulse()` (`js/engine.js`): firing into a particle trail consumes a pulse, applies a `-12` energy penalty, and shows `ROUTE BLOCKED` feedback without unlocking the pin-lock.
+- **Files Changed:**
+  - `js/particles.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-14: Collision and Route System`
+- **Next Phase:**
+  - Phase 15 — Level 1: Controlled Tutorial
 
 ## Phase 13: Decaying Particle Trails
 - **Implemented Functionality:**
