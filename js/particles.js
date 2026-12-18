@@ -8,16 +8,19 @@ export class ParticleTrailSystem {
   }
 
   _createTrails(level) {
-    const count = level === 1 ? 2 : 4;
-    const speed = level === 1 ? 0.55 : 0.95;
+    const count = level === 1 ? 2 : level >= 4 ? 5 : 4;
+    const speed = level === 1 ? 0.55 : level >= 4 ? 1.05 : 0.95;
     const trails = [];
     for (let i = 0; i < count; i++) {
       const startAngle = (Math.PI * 2 * i) / count;
+      const orbitRadius =
+        level >= 4 ? (i % 2 === 0 ? 160 : 195) : this.orbitRadius;
       trails.push({
         id: `TRAIL-${i + 1}`,
         angle: startAngle,
         speed: i % 2 === 0 ? speed : -speed * 0.85,
-        arcLength: level === 1 ? 0.45 : 0.55,
+        arcLength: level === 1 ? 0.45 : level >= 4 ? 0.42 : 0.55,
+        orbitRadius,
         life: 6.0,
         maxLife: 6.0,
         active: true,
@@ -59,6 +62,7 @@ export class ParticleTrailSystem {
       const decayRatio = Math.max(0.2, trail.life / trail.maxLife);
       const start = trail.angle - trail.arcLength;
       const end = trail.angle;
+      const r = trail.orbitRadius || this.orbitRadius;
 
       // Decaying particle trail arc
       ctx.save();
@@ -66,12 +70,12 @@ export class ParticleTrailSystem {
       ctx.lineWidth = 6;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(this.centerX, this.centerY, this.orbitRadius, start, end);
+      ctx.arc(this.centerX, this.centerY, r, start, end);
       ctx.stroke();
 
       // Leading particle head
-      const hx = this.centerX + Math.cos(end) * this.orbitRadius;
-      const hy = this.centerY + Math.sin(end) * this.orbitRadius;
+      const hx = this.centerX + Math.cos(end) * r;
+      const hy = this.centerY + Math.sin(end) * r;
       ctx.fillStyle = '#fda4af';
       ctx.beginPath();
       ctx.arc(hx, hy, 6, 0, Math.PI * 2);
