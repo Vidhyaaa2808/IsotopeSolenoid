@@ -4,6 +4,7 @@ import { HalfLifeEnergySystem } from './energy.js';
 import { PulseResourceManager } from './resources.js';
 import { FrictionController } from './friction.js';
 import { ParticleTrailSystem } from './particles.js';
+import { getLevelConfig, renderTutorialHints } from './levels.js';
 
 export const GAME_STATES = {
   MENU: 'MENU',
@@ -122,6 +123,10 @@ export class GameEngine {
     this.gameState.pulses = this.resourceManager.pulses;
     this.gameState.locksUnlocked = this.cyclotron.pinLocks.getUnlockedCount();
     this.gameUI.updateHUD(this.gameState);
+
+    if (this.cyclotron.pinLocks.isAllUnlocked()) {
+      this.state = GAME_STATES.WIN;
+    }
   }
 
   handleKeyDown(key) {
@@ -144,6 +149,7 @@ export class GameEngine {
   }
 
   startNewGame(level = 1) {
+    const cfg = getLevelConfig(level);
     this.gameState = createInitialGameState(level);
     this.cyclotron = new CyclotronEnvironment(
       this.gameCanvas.logicalWidth / 2,
@@ -152,11 +158,11 @@ export class GameEngine {
     );
     this.rhythm = new RhythmController(level);
     this.energySystem = new HalfLifeEnergySystem({
-      halfLifeSeconds: level === 1 ? 35 : 25,
+      halfLifeSeconds: cfg.halfLifeSeconds,
     });
     this.resourceManager = new PulseResourceManager({
-      maxPulses: 6,
-      rechargeInterval: level === 1 ? 3.5 : 4.2,
+      maxPulses: cfg.maxPulses,
+      rechargeInterval: cfg.rechargeInterval,
     });
     this.friction = new FrictionController();
     this.particles = new ParticleTrailSystem(
@@ -164,6 +170,7 @@ export class GameEngine {
       this.gameCanvas.logicalHeight / 2,
       level
     );
+    this.trailDelaySeconds = cfg.trailDelaySeconds;
     this.state = GAME_STATES.PLAYING;
     this.gameUI.updateHUD(this.gameState);
   }
@@ -177,7 +184,9 @@ export class GameEngine {
     this.rhythm.update(dt);
     this.energySystem.update(dt);
     this.resourceManager.update(dt * this.friction.getRechargeMultiplier());
-    this.particles.update(dt);
+    if (this.gameState.elapsedTime >= (this.trailDelaySeconds || 0)) {
+      this.particles.update(dt);
+    }
     this.gameState.pulses = this.resourceManager.pulses;
     this.gameState.energyPct = this.energySystem.getPercentage();
     this.gameUI.updateHUD(this.gameState);
@@ -213,10 +222,13 @@ export class GameEngine {
 
     if (this.state === GAME_STATES.PLAYING) {
       this.cyclotron.render(ctx);
-      this.particles.render(ctx);
+      if (this.gameState.elapsedTime >= (this.trailDelaySeconds || 0)) {
+        this.particles.render(ctx);
+      }
       this.rhythm.render(ctx, w / 2, h / 2, h);
       this.resourceManager.render(ctx, h);
       this.friction.render(ctx, w, h);
+      renderTutorialHints(ctx, this.gameState, this.cyclotron);
     } else {
       this.gameCanvas.renderInitScreen();
     }

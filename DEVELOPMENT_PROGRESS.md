@@ -15,7 +15,25 @@
 - **Phase 12 — Room Friction Mechanics:** Completed
 - **Phase 13 — Decaying Particle Trails:** Completed
 - **Phase 14 — Sprite Collision and Route Blocking:** Completed
-- **Phase 15 — Level 1: Controlled Tutorial:** Pending
+- **Phase 15 — Level 1: Controlled Tutorial:** Completed
+- **Phase 16 — Level 2: High-Pressure Finale:** Pending
+
+## Phase 15: Level 1: Controlled Tutorial
+- **Implemented Functionality:**
+  - Created `js/levels.js` with `getLevelConfig(level)` and `renderTutorialHints(ctx, gameState, cyclotron)`.
+  - Configured Level 1 (`Controlled Tutorial`) with a `6.0s` grace period before decaying particle trails begin cycling.
+  - Added step-by-step on-canvas tutorial hints for alignment, rhythmic pulsing, and particle trail avoidance.
+  - Added Level 1 completion condition (`cyclotron.pinLocks.isAllUnlocked()` -> `GAME_STATES.WIN`).
+- **Files Changed:**
+  - `js/levels.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-15: Level 1 Tutorial`
+- **Next Phase:**
+  - Phase 16 — Level 2: High-Pressure Finale
 
 ## Phase 14: Sprite Collision and Route Blocking
 - **Implemented Functionality:**
