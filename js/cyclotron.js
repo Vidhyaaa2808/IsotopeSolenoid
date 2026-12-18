@@ -14,12 +14,18 @@ export class CyclotronEnvironment {
   }
 
   _createSolenoidUnits(level) {
-    const count = level === 1 ? 4 : 6;
-    const radius = level === 1 ? 200 : 240;
-    const initialOffsets = level === 1 ? [1, -1, 2, 0] : [2, -1, 1, -2, 1, 0];
+    const count = level === 1 ? 4 : level === 5 ? 8 : 6;
+    const baseRadius = level === 1 ? 200 : 240;
+    const initialOffsets =
+      level === 1
+        ? [1, -1, 2, 0]
+        : level === 3
+        ? [2, -2, 1, -2, 2, -1]
+        : [2, -1, 1, -2, 1, 0];
     const units = [];
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
+      const radius = level === 3 ? (i % 2 === 0 ? 210 : 265) : baseRadius;
       const alignmentStep = initialOffsets[i % initialOffsets.length];
       units.push({
         id: `SOL-${i + 1}`,
