@@ -1,7 +1,16 @@
 export class GameUI {
-  constructor({ onStartGame } = {}) {
+  constructor({ onStartGame, onNextLevel, onRestartLevel } = {}) {
     this.menuOverlay = document.getElementById('menu-overlay');
     this.instructionsOverlay = document.getElementById('instructions-overlay');
+    this.winOverlay = document.getElementById('win-overlay');
+    this.loseOverlay = document.getElementById('lose-overlay');
+    this.winTitle = document.getElementById('win-title');
+    this.winStats = document.getElementById('win-stats');
+    this.btnNextLevel = document.getElementById('btn-next-level');
+    this.btnWinMenu = document.getElementById('btn-win-menu');
+    this.btnRestart = document.getElementById('btn-restart');
+    this.btnLoseMenu = document.getElementById('btn-lose-menu');
+
     this.levelIndicator = document.getElementById('level-indicator');
     this.energyFill = document.getElementById('hud-energy-fill');
     this.energyText = document.getElementById('hud-energy-text');
@@ -15,6 +24,8 @@ export class GameUI {
     this.btnMenu = document.getElementById('btn-menu');
 
     this.onStartGame = onStartGame;
+    this.onNextLevel = onNextLevel;
+    this.onRestartLevel = onRestartLevel;
     this._bindEvents();
   }
 
@@ -37,21 +48,63 @@ export class GameUI {
     this.btnMenu?.addEventListener('click', () => {
       this.showMenu();
     });
+
+    this.btnNextLevel?.addEventListener('click', () => {
+      this.hideAllOverlays();
+      if (typeof this.onNextLevel === 'function') {
+        this.onNextLevel();
+      }
+    });
+
+    this.btnRestart?.addEventListener('click', () => {
+      this.hideAllOverlays();
+      if (typeof this.onRestartLevel === 'function') {
+        this.onRestartLevel();
+      }
+    });
+
+    this.btnWinMenu?.addEventListener('click', () => this.showMenu());
+    this.btnLoseMenu?.addEventListener('click', () => this.showMenu());
   }
 
   showMenu() {
     this.menuOverlay?.classList.remove('hidden');
     this.instructionsOverlay?.classList.add('hidden');
+    this.winOverlay?.classList.add('hidden');
+    this.loseOverlay?.classList.add('hidden');
   }
 
   showInstructions() {
     this.menuOverlay?.classList.add('hidden');
     this.instructionsOverlay?.classList.remove('hidden');
+    this.winOverlay?.classList.add('hidden');
+    this.loseOverlay?.classList.add('hidden');
+  }
+
+  showWinScreen(level, elapsedTime) {
+    this.hideAllOverlays();
+    if (this.winTitle) {
+      this.winTitle.textContent = level === 1 ? 'LEVEL 01 COMPLETE' : 'VICTORY // FINALE CLEARED';
+    }
+    if (this.winStats) {
+      this.winStats.textContent = `All pin-locks actuated in ${elapsedTime.toFixed(1)}s.`;
+    }
+    if (this.btnNextLevel) {
+      this.btnNextLevel.textContent = level === 1 ? 'NEXT LEVEL' : 'PLAY AGAIN';
+    }
+    this.winOverlay?.classList.remove('hidden');
+  }
+
+  showLoseScreen() {
+    this.hideAllOverlays();
+    this.loseOverlay?.classList.remove('hidden');
   }
 
   hideAllOverlays() {
     this.menuOverlay?.classList.add('hidden');
     this.instructionsOverlay?.classList.add('hidden');
+    this.winOverlay?.classList.add('hidden');
+    this.loseOverlay?.classList.add('hidden');
   }
 
   updateHUD({ levelLabel, energyPct, pulses, maxPulses, frictionState, locksUnlocked, locksTotal }) {

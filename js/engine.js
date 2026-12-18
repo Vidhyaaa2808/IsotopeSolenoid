@@ -126,10 +126,18 @@ export class GameEngine {
 
     if (this.cyclotron.pinLocks.isAllUnlocked()) {
       this.state = GAME_STATES.WIN;
+      this.gameUI.showWinScreen(this.gameState.level, this.gameState.elapsedTime);
     }
   }
 
   handleKeyDown(key) {
+    if (key === 'r' || key === 'R') {
+      if (this.state === GAME_STATES.PLAYING || this.state === GAME_STATES.LOSE || this.state === GAME_STATES.WIN) {
+        this.gameUI.hideAllOverlays();
+        this.startNewGame(this.gameState.level);
+        return;
+      }
+    }
     if (this.state !== GAME_STATES.PLAYING) return;
     const count = this.cyclotron.solenoidUnits.length;
     if (key === 'ArrowLeft' || key === 'a' || key === 'A') {
@@ -193,6 +201,7 @@ export class GameEngine {
 
     if (this.energySystem.isDepleted()) {
       this.state = GAME_STATES.LOSE;
+      this.gameUI.showLoseScreen();
     }
   }
 

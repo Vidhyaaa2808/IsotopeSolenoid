@@ -74,6 +74,32 @@
             </div>
           </div>
         </section>
+
+        <!-- Victory Overlay -->
+        <section id="win-overlay" class="overlay hidden" aria-label="Level Complete">
+          <div class="panel">
+            <p class="panel-eyebrow">CONTAINMENT SECURED</p>
+            <h2 id="win-title">LEVEL 01 COMPLETE</h2>
+            <p id="win-stats" class="panel-desc">All pin-locks actuated.</p>
+            <div class="panel-actions">
+              <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL</button>
+              <button id="btn-win-menu" class="btn btn-secondary" type="button">MAIN MENU</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Failure Overlay -->
+        <section id="lose-overlay" class="overlay hidden" aria-label="Containment Failure">
+          <div class="panel">
+            <p class="panel-eyebrow">CRITICAL FAILURE</p>
+            <h2>ENERGY DEPLETED</h2>
+            <p id="lose-stats" class="panel-desc">Half-life energy reached zero before all pin-locks were actuated.</p>
+            <div class="panel-actions">
+              <button id="btn-restart" class="btn btn-primary" type="button">INSTANT RESTART (R)</button>
+              <button id="btn-lose-menu" class="btn btn-secondary" type="button">MAIN MENU</button>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   </div>

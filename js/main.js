@@ -16,6 +16,13 @@ function initGame() {
     onStartGame: () => {
       engine?.startNewGame(1);
     },
+    onNextLevel: () => {
+      const next = engine?.gameState.level === 1 ? 2 : 1;
+      engine?.startNewGame(next);
+    },
+    onRestartLevel: () => {
+      engine?.startNewGame(engine?.gameState.level || 1);
+    },
   });
 
   engine = new GameEngine({ gameCanvas, gameUI });

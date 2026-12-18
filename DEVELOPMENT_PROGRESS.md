@@ -17,7 +17,25 @@
 - **Phase 14 — Sprite Collision and Route Blocking:** Completed
 - **Phase 15 — Level 1: Controlled Tutorial:** Completed
 - **Phase 16 — Level 2: High-Pressure Finale:** Completed
-- **Phase 17 — Game States and Progression:** Pending
+- **Phase 17 — Game States and Progression:** Completed
+- **Phase 18 — Visual Effects and Audio:** Pending
+
+## Phase 17: Game States and Progression
+- **Implemented Functionality:**
+  - Added Victory (`#win-overlay`) and Failure (`#lose-overlay`) screens in `index.html` and `js/ui.js`.
+  - Implemented level progression (Level 1 -> Level 2 -> Play Again), instant restart (`R` key and Restart button), and Main Menu transitions.
+- **Files Changed:**
+  - `index.html`
+  - `js/ui.js`
+  - `js/engine.js`
+  - `js/main.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-17: Game Progression`
+- **Next Phase:**
+  - Phase 18 — Visual Effects and Audio
 
 ## Phase 16: Level 2: High-Pressure Finale
 - **Implemented Functionality:**
