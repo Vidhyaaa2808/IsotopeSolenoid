@@ -138,6 +138,9 @@ export class GameEngine {
     }
 
     const result = this.cyclotron.pulseUnit(unitIndex);
+    if (this.energyCostPerPulse > 0) {
+      this.energySystem.consume(this.energyCostPerPulse);
+    }
     this.sfx.playPulse();
     if (unit) {
       this.vfx.spawnRing(unit.x, unit.y, '#5eead4', 44);
@@ -211,6 +214,7 @@ export class GameEngine {
       level
     );
     this.trailDelaySeconds = cfg.trailDelaySeconds;
+    this.energyCostPerPulse = cfg.energyCostPerPulse || 0;
     this.state = GAME_STATES.PLAYING;
     this.gameUI.updateHUD(this.gameState);
   }

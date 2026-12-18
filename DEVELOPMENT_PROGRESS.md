@@ -28,7 +28,23 @@
 - **Phase 25 — Level 3 Objectives and Completion:** Completed
 - **Phase 26 — Level 4 Environment and Layout:** Completed
 - **Phase 27 — Level 4 Particle Interference System:** Completed
-- **Phase 28 — Level 4 Advanced Resource Management:** Pending
+- **Phase 28 — Level 4 Advanced Resource Management:** Completed
+- **Phase 29 — Level 4 Completion and Balancing:** Pending
+
+## Phase 28: Level 4 Advanced Resource Management
+- **Implemented Functionality:**
+  - Added `energyCostPerPulse` (`4` for Level 4, `5` for Level 5) in `js/levels.js` and `GameEngine._triggerPulse()` (`js/engine.js`).
+  - Combined half-life energy decay with pulse energy cost while preserving `+8` energy restoration on on-beat pin-lock actuation.
+- **Files Changed:**
+  - `js/levels.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - `node --check js/levels.js && node --check js/engine.js` and `node tests/verify_mechanics.mjs` passed.
+- **Git Commit Information:**
+  - Commit message: `Phase-28: Level 4 Resource Management`
+- **Next Phase:**
+  - Phase 29 — Level 4 Completion and Balancing
 
 ## Phase 27: Level 4 Particle Interference System
 - **Implemented Functionality:**

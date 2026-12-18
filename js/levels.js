@@ -40,6 +40,7 @@ export const LEVEL_CONFIGS = {
     rechargeInterval: 4.5,
     trailDelaySeconds: 0,
     solenoidCount: 6,
+    energyCostPerPulse: 4,
   },
   5: {
     level: 5,
@@ -50,6 +51,7 @@ export const LEVEL_CONFIGS = {
     rechargeInterval: 4.8,
     trailDelaySeconds: 0,
     solenoidCount: 8,
+    energyCostPerPulse: 5,
   },
 };
 
