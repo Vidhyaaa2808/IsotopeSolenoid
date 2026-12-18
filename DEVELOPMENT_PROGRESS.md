@@ -13,7 +13,24 @@
 - **Phase 10 — Half-Life Energy System:** Completed
 - **Phase 11 — Pulse-Driven Resource Management:** Completed
 - **Phase 12 — Room Friction Mechanics:** Completed
-- **Phase 13 — Decaying Particle Trails:** Pending
+- **Phase 13 — Decaying Particle Trails:** Completed
+- **Phase 14 — Sprite Collision and Route Blocking:** Pending
+
+## Phase 13: Decaying Particle Trails
+- **Implemented Functionality:**
+  - Created `ParticleTrailSystem` (`js/particles.js`) with orbiting, decaying, and cycling particle trails (`2` trails in Level 1, `4` faster trails in Level 2).
+  - Rendered glowing hazard arcs, leading particle heads, and warning pulse rings.
+  - Integrated `ParticleTrailSystem` into `GameEngine.update(dt)` and `GameEngine.render()`.
+- **Files Changed:**
+  - `js/particles.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-13: Particle Trail System`
+- **Next Phase:**
+  - Phase 14 — Sprite Collision and Route Blocking
 
 ## Phase 12: Room Friction Mechanics
 - **Implemented Functionality:**

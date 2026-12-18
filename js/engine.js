@@ -3,6 +3,7 @@ import { RhythmController } from './rhythm.js';
 import { HalfLifeEnergySystem } from './energy.js';
 import { PulseResourceManager } from './resources.js';
 import { FrictionController } from './friction.js';
+import { ParticleTrailSystem } from './particles.js';
 
 export const GAME_STATES = {
   MENU: 'MENU',
@@ -41,6 +42,11 @@ export class GameEngine {
     this.energySystem = new HalfLifeEnergySystem({ halfLifeSeconds: 35 });
     this.resourceManager = new PulseResourceManager({ maxPulses: 6, rechargeInterval: 3.5 });
     this.friction = new FrictionController();
+    this.particles = new ParticleTrailSystem(
+      this.gameCanvas.logicalWidth / 2,
+      this.gameCanvas.logicalHeight / 2,
+      1
+    );
 
     this._rafId = null;
     this._lastTimestamp = 0;
@@ -140,6 +146,11 @@ export class GameEngine {
       rechargeInterval: level === 1 ? 3.5 : 4.2,
     });
     this.friction = new FrictionController();
+    this.particles = new ParticleTrailSystem(
+      this.gameCanvas.logicalWidth / 2,
+      this.gameCanvas.logicalHeight / 2,
+      level
+    );
     this.state = GAME_STATES.PLAYING;
     this.gameUI.updateHUD(this.gameState);
   }
@@ -153,6 +164,7 @@ export class GameEngine {
     this.rhythm.update(dt);
     this.energySystem.update(dt);
     this.resourceManager.update(dt * this.friction.getRechargeMultiplier());
+    this.particles.update(dt);
     this.gameState.pulses = this.resourceManager.pulses;
     this.gameState.energyPct = this.energySystem.getPercentage();
     this.gameUI.updateHUD(this.gameState);
@@ -188,6 +200,7 @@ export class GameEngine {
 
     if (this.state === GAME_STATES.PLAYING) {
       this.cyclotron.render(ctx);
+      this.particles.render(ctx);
       this.rhythm.render(ctx, w / 2, h / 2, h);
       this.resourceManager.render(ctx, h);
       this.friction.render(ctx, w, h);

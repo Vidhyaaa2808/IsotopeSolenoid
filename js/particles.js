@@ -1,0 +1,72 @@
+export class ParticleTrailSystem {
+  constructor(centerX, centerY, level = 1) {
+    this.centerX = centerX;
+    this.centerY = centerY;
+    this.level = level;
+    this.orbitRadius = level === 1 ? 160 : 180;
+    this.trails = this._createTrails(level);
+  }
+
+  _createTrails(level) {
+    const count = level === 1 ? 2 : 4;
+    const speed = level === 1 ? 0.55 : 0.95;
+    const trails = [];
+    for (let i = 0; i < count; i++) {
+      const startAngle = (Math.PI * 2 * i) / count;
+      trails.push({
+        id: `TRAIL-${i + 1}`,
+        angle: startAngle,
+        speed: i % 2 === 0 ? speed : -speed * 0.85,
+        arcLength: level === 1 ? 0.45 : 0.55,
+        life: 6.0,
+        maxLife: 6.0,
+        active: true,
+      });
+    }
+    return trails;
+  }
+
+  update(dt) {
+    for (const trail of this.trails) {
+      trail.angle = (trail.angle + trail.speed * dt + Math.PI * 2) % (Math.PI * 2);
+      trail.life -= dt;
+      if (trail.life <= 0) {
+        // Cycle trail with fresh decay timer
+        trail.life = trail.maxLife;
+      }
+    }
+  }
+
+  render(ctx) {
+    for (const trail of this.trails) {
+      const decayRatio = Math.max(0.2, trail.life / trail.maxLife);
+      const start = trail.angle - trail.arcLength;
+      const end = trail.angle;
+
+      // Decaying particle trail arc
+      ctx.save();
+      ctx.strokeStyle = `rgba(244, 63, 94, ${0.75 * decayRatio})`;
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(this.centerX, this.centerY, this.orbitRadius, start, end);
+      ctx.stroke();
+
+      // Leading particle head
+      const hx = this.centerX + Math.cos(end) * this.orbitRadius;
+      const hy = this.centerY + Math.sin(end) * this.orbitRadius;
+      ctx.fillStyle = '#fda4af';
+      ctx.beginPath();
+      ctx.arc(hx, hy, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Warning pulse ring around head
+      ctx.strokeStyle = `rgba(251, 113, 133, ${0.6 * decayRatio})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(hx, hy, 11, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
