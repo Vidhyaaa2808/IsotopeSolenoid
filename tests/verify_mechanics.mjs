@@ -63,4 +63,11 @@ assert.equal(prog.isUnlocked(4), true, 'Level 4 should unlock after completing L
 const cyclo3 = new CyclotronEnvironment(640, 360, 3);
 assert.equal(cyclo3.solenoidUnits.length, 6);
 
+// 8. Level 4 dual-orbit particle interference & progression to Level 5
+const particles4 = new ParticleTrailSystem(640, 360, 4);
+assert.equal(particles4.trails.length, 5, 'Level 4 should have 5 dual-orbit trails');
+assert.notEqual(particles4.trails[0].orbitRadius, particles4.trails[1].orbitRadius);
+prog.completeLevel(4);
+assert.equal(prog.isUnlocked(5), true, 'Level 5 should unlock after completing Level 4');
+
 console.log('ALL MECHANIC TESTS PASSED');
