@@ -10,7 +10,24 @@
 - **Phase 07 — Solenoid Alignment Mechanics:** Completed
 - **Phase 08 — Pin-Lock Mechanism:** Completed
 - **Phase 09 — Rhythmic Activation Mechanics:** Completed
-- **Phase 10 — Half-Life Energy System:** Pending
+- **Phase 10 — Half-Life Energy System:** Completed
+- **Phase 11 — Pulse-Driven Resource Management:** Pending
+
+## Phase 10: Half-Life Energy System
+- **Implemented Functionality:**
+  - Created `HalfLifeEnergySystem` (`js/energy.js`) using exponential half-life decay (`0.5 ** (dt / halfLifeSeconds)`).
+  - Configured predictable half-life constants (`35s` for Level 1, `25s` for Level 2).
+  - Connected energy decay to `GameEngine.update(dt)`, live HUD updates, and `GAME_STATES.LOSE` on depletion.
+- **Files Changed:**
+  - `js/energy.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-10: Half-Life Energy`
+- **Next Phase:**
+  - Phase 11 — Pulse-Driven Resource Management
 
 ## Phase 09: Rhythmic Activation Mechanics
 - **Implemented Functionality:**

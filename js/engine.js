@@ -1,5 +1,6 @@
 import { CyclotronEnvironment } from './cyclotron.js';
 import { RhythmController } from './rhythm.js';
+import { HalfLifeEnergySystem } from './energy.js';
 
 export const GAME_STATES = {
   MENU: 'MENU',
@@ -35,6 +36,7 @@ export class GameEngine {
       1
     );
     this.rhythm = new RhythmController(1);
+    this.energySystem = new HalfLifeEnergySystem({ halfLifeSeconds: 35 });
 
     this._rafId = null;
     this._lastTimestamp = 0;
@@ -122,6 +124,9 @@ export class GameEngine {
       level
     );
     this.rhythm = new RhythmController(level);
+    this.energySystem = new HalfLifeEnergySystem({
+      halfLifeSeconds: level === 1 ? 35 : 25,
+    });
     this.state = GAME_STATES.PLAYING;
     this.gameUI.updateHUD(this.gameState);
   }
@@ -133,6 +138,13 @@ export class GameEngine {
     this.gameState.elapsedTime += dt;
     this.cyclotron.update(dt);
     this.rhythm.update(dt);
+    this.energySystem.update(dt);
+    this.gameState.energyPct = this.energySystem.getPercentage();
+    this.gameUI.updateHUD(this.gameState);
+
+    if (this.energySystem.isDepleted()) {
+      this.state = GAME_STATES.LOSE;
+    }
   }
 
   render() {
