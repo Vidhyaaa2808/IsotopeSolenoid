@@ -24,7 +24,23 @@
 - **Phase 21 — Existing Project Inspection and Expansion Preparation:** Completed
 - **Phase 22 — Five-Level Progression System:** Completed
 - **Phase 23 — Level 3 Environment and Layout:** Completed
-- **Phase 24 — Level 3 Advanced Gameplay:** Pending
+- **Phase 24 — Level 3 Advanced Gameplay:** Completed
+- **Phase 25 — Level 3 Objectives and Completion:** Pending
+
+## Phase 24: Level 3 Advanced Gameplay
+- **Implemented Functionality:**
+  - Enforced on-beat rhythmic pin-lock activation for Level 3+ (`requireOnBeat`) in `GameEngine._triggerPulse()` (`js/engine.js`) with `OFF BEAT — LOCK HELD` feedback.
+  - Added Level 3 objective banner in `js/levels.js` while preserving Level 1 and Level 2 behavior.
+- **Files Changed:**
+  - `js/engine.js`
+  - `js/levels.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - `node --check js/engine.js && node --check js/levels.js` and `node tests/verify_mechanics.mjs` passed.
+- **Git Commit Information:**
+  - Commit message: `Phase-24: Level 3 Mechanics`
+- **Next Phase:**
+  - Phase 25 — Level 3 Objectives and Completion
 
 ## Phase 23: Level 3 Environment and Layout
 - **Implemented Functionality:**

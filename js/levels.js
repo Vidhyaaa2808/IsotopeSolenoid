@@ -84,6 +84,28 @@ export class LevelProgression {
 }
 
 export function renderTutorialHints(ctx, gameState, cyclotron) {
+  if (gameState.level === 3) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(13, 21, 38, 0.85)';
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(20, 16, 560, 32, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = '500 12px "Segoe UI", system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(
+      'LEVEL 03: Staggered solenoids! Pin-locks require ON-BEAT pulses.',
+      32,
+      32
+    );
+    ctx.restore();
+    return;
+  }
   if (gameState.level === 2) {
     ctx.save();
     ctx.fillStyle = 'rgba(13, 21, 38, 0.85)';

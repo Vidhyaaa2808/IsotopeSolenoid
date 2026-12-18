@@ -124,6 +124,19 @@ export class GameEngine {
     }
 
     const rhythmResult = this.rhythm.evaluatePulse();
+    const requireOnBeat = this.gameState.level >= 3;
+    if (requireOnBeat && !rhythmResult.onBeat) {
+      this.cyclotron.solenoidUnits[unitIndex]?.plunger.triggerPulse();
+      this.sfx.playPulse();
+      if (unit) {
+        this.vfx.spawnRing(unit.x, unit.y, '#fbbf24', 38);
+      }
+      this.rhythm.lastFeedback = 'OFF BEAT — LOCK HELD';
+      this.gameState.pulses = this.resourceManager.pulses;
+      this.gameUI.updateHUD(this.gameState);
+      return;
+    }
+
     const result = this.cyclotron.pulseUnit(unitIndex);
     this.sfx.playPulse();
     if (unit) {
