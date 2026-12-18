@@ -8,8 +8,8 @@ export class ParticleTrailSystem {
   }
 
   _createTrails(level) {
-    const count = level === 1 ? 2 : level >= 4 ? 5 : 4;
-    const speed = level === 1 ? 0.55 : level >= 4 ? 1.05 : 0.95;
+    const count = level === 1 ? 2 : level === 5 ? 6 : level >= 4 ? 5 : 4;
+    const speed = level === 1 ? 0.55 : level === 5 ? 1.15 : level >= 4 ? 1.05 : 0.95;
     const trails = [];
     for (let i = 0; i < count; i++) {
       const startAngle = (Math.PI * 2 * i) / count;
@@ -19,7 +19,7 @@ export class ParticleTrailSystem {
         id: `TRAIL-${i + 1}`,
         angle: startAngle,
         speed: i % 2 === 0 ? speed : -speed * 0.85,
-        arcLength: level === 1 ? 0.45 : level >= 4 ? 0.42 : 0.55,
+        arcLength: level === 1 ? 0.45 : level === 5 ? 0.38 : level >= 4 ? 0.42 : 0.55,
         orbitRadius,
         life: 6.0,
         maxLife: 6.0,

@@ -32,7 +32,23 @@
 - **Phase 29 — Level 4 Completion and Balancing:** Completed
 - **Phase 30 — Level 5 Environment and Layout:** Completed
 - **Phase 31 — Level 5 Advanced Solenoid Mechanics:** Completed
-- **Phase 32 — Level 5 Particle and Friction Challenges:** Pending
+- **Phase 32 — Level 5 Particle and Friction Challenges:** Completed
+- **Phase 33 — Final Challenge and Victory System:** Pending
+
+## Phase 32: Level 5 Particle and Friction Challenges
+- **Implemented Functionality:**
+  - Configured Level 5 with 6 dual-orbit decaying particle trails (`speed = 1.15`, `arcLength = 0.38`) in `js/particles.js`.
+  - Coupled Level 5 Zero-Friction state to particle trail speed (`1.25x`) in `js/engine.js`, balancing faster pulse recharge against faster-moving hazards.
+- **Files Changed:**
+  - `js/particles.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - `node --check js/particles.js && node --check js/engine.js` and `node tests/verify_mechanics.mjs` passed.
+- **Git Commit Information:**
+  - Commit message: `Phase-32: Level 5 Environmental Challenges`
+- **Next Phase:**
+  - Phase 33 — Final Challenge and Victory System
 
 ## Phase 31: Level 5 Advanced Solenoid Mechanics
 - **Implemented Functionality:**

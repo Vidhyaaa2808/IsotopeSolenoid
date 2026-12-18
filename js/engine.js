@@ -229,7 +229,9 @@ export class GameEngine {
     this.energySystem.update(dt);
     this.resourceManager.update(dt * this.friction.getRechargeMultiplier());
     if (this.gameState.elapsedTime >= (this.trailDelaySeconds || 0)) {
-      this.particles.update(dt);
+      const trailSpeedMult =
+        this.gameState.level === 5 && this.friction.isZeroFriction() ? 1.25 : 1.0;
+      this.particles.update(dt * trailSpeedMult);
     }
     this.vfx.update(dt);
     this.gameState.pulses = this.resourceManager.pulses;
