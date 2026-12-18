@@ -5,6 +5,8 @@ import { PulseResourceManager } from './resources.js';
 import { FrictionController } from './friction.js';
 import { ParticleTrailSystem } from './particles.js';
 import { getLevelConfig, renderTutorialHints } from './levels.js';
+import { SoundFX } from './audio.js';
+import { VFXSystem } from './vfx.js';
 
 export const GAME_STATES = {
   MENU: 'MENU',
@@ -48,6 +50,8 @@ export class GameEngine {
       this.gameCanvas.logicalHeight / 2,
       1
     );
+    this.sfx = new SoundFX();
+    this.vfx = new VFXSystem();
 
     this._rafId = null;
     this._lastTimestamp = 0;
@@ -106,6 +110,8 @@ export class GameEngine {
     if (unit && this.particles.isRouteBlocked(unit.angle)) {
       this.cyclotron.pulseUnit(unitIndex); // plunger fires but hits trail
       this.energySystem.consume(12);
+      this.sfx.playBlocked();
+      this.vfx.spawnRing(unit.x, unit.y, '#f43f5e', 52);
       this.rhythm.lastFeedback = 'ROUTE BLOCKED';
       this.rhythm.lastSuccess = false;
       this.rhythm.feedbackTimer = 0.9;
@@ -117,8 +123,15 @@ export class GameEngine {
 
     const rhythmResult = this.rhythm.evaluatePulse();
     const result = this.cyclotron.pulseUnit(unitIndex);
-    if (result.unlocked && rhythmResult.onBeat) {
-      this.energySystem.restore(8);
+    this.sfx.playPulse();
+    if (unit) {
+      this.vfx.spawnRing(unit.x, unit.y, '#5eead4', 44);
+    }
+    if (result.unlocked) {
+      this.sfx.playUnlock();
+      if (rhythmResult.onBeat) {
+        this.energySystem.restore(8);
+      }
     }
     this.gameState.pulses = this.resourceManager.pulses;
     this.gameState.locksUnlocked = this.cyclotron.pinLocks.getUnlockedCount();
@@ -126,6 +139,7 @@ export class GameEngine {
 
     if (this.cyclotron.pinLocks.isAllUnlocked()) {
       this.state = GAME_STATES.WIN;
+      this.sfx.playWin();
       this.gameUI.showWinScreen(this.gameState.level, this.gameState.elapsedTime);
     }
   }
@@ -150,6 +164,7 @@ export class GameEngine {
       this._triggerPulse(this.cyclotron.selectedIndex);
     } else if (key === 'f' || key === 'F') {
       this.gameState.frictionState = this.friction.toggle();
+      this.sfx.playFrictionToggle(this.friction.isZeroFriction());
       this.gameUI.updateHUD(this.gameState);
     } else if (key >= '1' && key <= String(count)) {
       this.cyclotron.selectUnit(Number(key) - 1);
@@ -195,12 +210,14 @@ export class GameEngine {
     if (this.gameState.elapsedTime >= (this.trailDelaySeconds || 0)) {
       this.particles.update(dt);
     }
+    this.vfx.update(dt);
     this.gameState.pulses = this.resourceManager.pulses;
     this.gameState.energyPct = this.energySystem.getPercentage();
     this.gameUI.updateHUD(this.gameState);
 
     if (this.energySystem.isDepleted()) {
       this.state = GAME_STATES.LOSE;
+      this.sfx.playLose();
       this.gameUI.showLoseScreen();
     }
   }
@@ -234,6 +251,7 @@ export class GameEngine {
       if (this.gameState.elapsedTime >= (this.trailDelaySeconds || 0)) {
         this.particles.render(ctx);
       }
+      this.vfx.render(ctx);
       this.rhythm.render(ctx, w / 2, h / 2, h);
       this.resourceManager.render(ctx, h);
       this.friction.render(ctx, w, h);

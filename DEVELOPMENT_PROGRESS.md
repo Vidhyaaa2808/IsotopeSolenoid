@@ -18,7 +18,25 @@
 - **Phase 15 — Level 1: Controlled Tutorial:** Completed
 - **Phase 16 — Level 2: High-Pressure Finale:** Completed
 - **Phase 17 — Game States and Progression:** Completed
-- **Phase 18 — Visual Effects and Audio:** Pending
+- **Phase 18 — Visual Effects and Audio:** Completed
+- **Phase 19 — Testing and Optimization:** Pending
+
+## Phase 18: Visual Effects and Audio
+- **Implemented Functionality:**
+  - Created `SoundFX` (`js/audio.js`) using Web Audio API for synthesized plunger pulse, pin-lock unlock, route-blocked, friction toggle, win, and lose sound effects.
+  - Created `VFXSystem` (`js/vfx.js`) for pooled shockwave ring animations on pulse, unlock, and collision events.
+  - Integrated `SoundFX` and `VFXSystem` into `GameEngine` (`js/engine.js`).
+- **Files Changed:**
+  - `js/audio.js`
+  - `js/vfx.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-18: Visual and Audio Polish`
+- **Next Phase:**
+  - Phase 19 — Testing and Optimization
 
 ## Phase 17: Game States and Progression
 - **Implemented Functionality:**
