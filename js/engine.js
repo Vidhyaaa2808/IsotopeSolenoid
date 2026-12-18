@@ -68,6 +68,37 @@ export class GameEngine {
     this.state = nextState;
   }
 
+  handleCanvasClick(logicalX, logicalY) {
+    if (this.state !== GAME_STATES.PLAYING) return;
+    const hitIndex = this.cyclotron.findUnitAt(logicalX, logicalY);
+    if (hitIndex === -1) return;
+
+    this.cyclotron.selectUnit(hitIndex);
+    const unit = this.cyclotron.solenoidUnits[hitIndex];
+    if (unit.alignmentStep !== 0) {
+      const step = unit.alignmentStep > 0 ? -1 : 1;
+      this.cyclotron.rotateUnit(hitIndex, step);
+    } else {
+      this.cyclotron.pulseUnit(hitIndex);
+    }
+  }
+
+  handleKeyDown(key) {
+    if (this.state !== GAME_STATES.PLAYING) return;
+    const count = this.cyclotron.solenoidUnits.length;
+    if (key === 'ArrowLeft' || key === 'a' || key === 'A') {
+      this.cyclotron.rotateUnit(this.cyclotron.selectedIndex, -1);
+    } else if (key === 'ArrowRight' || key === 'd' || key === 'D') {
+      this.cyclotron.rotateUnit(this.cyclotron.selectedIndex, 1);
+    } else if (key === 'Tab') {
+      this.cyclotron.selectUnit((this.cyclotron.selectedIndex + 1) % count);
+    } else if (key === ' ' || key === 'Enter') {
+      this.cyclotron.pulseUnit(this.cyclotron.selectedIndex);
+    } else if (key >= '1' && key <= String(count)) {
+      this.cyclotron.selectUnit(Number(key) - 1);
+    }
+  }
+
   startNewGame(level = 1) {
     this.gameState = createInitialGameState(level);
     this.cyclotron = new CyclotronEnvironment(

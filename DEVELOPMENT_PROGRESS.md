@@ -7,7 +7,25 @@
 - **Phase 04 — Core Game Engine:** Completed
 - **Phase 05 — Cyclotron Containment Rings:** Completed
 - **Phase 06 — Magnetic Plunger System:** Completed
-- **Phase 07 — Solenoid Alignment Mechanics:** Pending
+- **Phase 07 — Solenoid Alignment Mechanics:** Completed
+- **Phase 08 — Pin-Lock Mechanism:** Pending
+
+## Phase 07: Solenoid Alignment Mechanics
+- **Implemented Functionality:**
+  - Added discrete `alignmentStep` (`-2..+2`, `0` = aligned) to solenoid units in `CyclotronEnvironment` (`js/cyclotron.js`).
+  - Added mouse click selection/alignment (`findUnitAt`, `handleCanvasClick`) and keyboard controls (`ArrowLeft`/`ArrowRight`/`A`/`D` to rotate, `Tab`/`1-6` to select, `Space`/`Enter` to pulse).
+  - Added visual alignment feedback: selection ring, solid teal vs dashed red alignment guide beam, housing color, and `OK`/`ALIGN` status labels.
+- **Files Changed:**
+  - `js/cyclotron.js`
+  - `js/engine.js`
+  - `js/main.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-07: Solenoid Alignment`
+- **Next Phase:**
+  - Phase 08 — Pin-Lock Mechanism
 
 ## Phase 06: Magnetic Plunger System
 - **Implemented Functionality:**

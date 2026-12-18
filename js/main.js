@@ -27,6 +27,24 @@ function initGame() {
     engine.setState(GAME_STATES.MENU);
   });
 
+  // Mouse interaction mapped to logical canvas coordinates
+  gameCanvas.canvas.addEventListener('click', (e) => {
+    const rect = gameCanvas.canvas.getBoundingClientRect();
+    const scaleX = gameCanvas.logicalWidth / rect.width;
+    const scaleY = gameCanvas.logicalHeight / rect.height;
+    const lx = (e.clientX - rect.left) * scaleX;
+    const ly = (e.clientY - rect.top) * scaleY;
+    engine.handleCanvasClick(lx, ly);
+  });
+
+  // Keyboard interaction
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' || e.key === ' ') {
+      e.preventDefault();
+    }
+    engine.handleKeyDown(e.key);
+  });
+
   console.info(`[${GAME_CONFIG.id}] ${GAME_CONFIG.title} initialized (Phase ${GAME_CONFIG.phase}).`);
 }
 
