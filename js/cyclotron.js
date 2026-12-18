@@ -21,11 +21,22 @@ export class CyclotronEnvironment {
         ? [1, -1, 2, 0]
         : level === 3
         ? [2, -2, 1, -2, 2, -1]
+        : level === 5
+        ? [2, -2, 1, -1, 2, -2, 1, -2]
         : [2, -1, 1, -2, 1, 0];
     const units = [];
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count - Math.PI / 2;
-      const radius = level === 3 ? (i % 2 === 0 ? 210 : 265) : baseRadius;
+      const radius =
+        level === 3
+          ? i % 2 === 0
+            ? 210
+            : 265
+          : level === 5
+          ? i % 2 === 0
+            ? 225
+            : 270
+          : baseRadius;
       const alignmentStep = initialOffsets[i % initialOffsets.length];
       units.push({
         id: `SOL-${i + 1}`,
@@ -91,8 +102,14 @@ export class CyclotronEnvironment {
 
     // Outer containment glow
     const grad = ctx.createRadialGradient(centerX, centerY, 40, centerX, centerY, 310);
-    grad.addColorStop(0, 'rgba(45, 212, 191, 0.14)');
-    grad.addColorStop(0.6, 'rgba(56, 189, 248, 0.05)');
+    grad.addColorStop(
+      0,
+      this.level === 5 ? 'rgba(192, 132, 252, 0.16)' : 'rgba(45, 212, 191, 0.14)'
+    );
+    grad.addColorStop(
+      0.6,
+      this.level === 5 ? 'rgba(244, 63, 94, 0.06)' : 'rgba(56, 189, 248, 0.05)'
+    );
     grad.addColorStop(1, 'rgba(9, 16, 29, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();

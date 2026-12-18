@@ -30,7 +30,23 @@
 - **Phase 27 — Level 4 Particle Interference System:** Completed
 - **Phase 28 — Level 4 Advanced Resource Management:** Completed
 - **Phase 29 — Level 4 Completion and Balancing:** Completed
-- **Phase 30 — Level 5 Environment and Layout:** Pending
+- **Phase 30 — Level 5 Environment and Layout:** Completed
+- **Phase 31 — Level 5 Advanced Solenoid Mechanics:** Pending
+
+## Phase 30: Level 5 Environment and Layout
+- **Implemented Functionality:**
+  - Designed Level 5 (`Ultimate Solenoid Challenge`) 8-solenoid octagonal staggered layout (`r = 225` and `r = 270`) with distinctive violet/crimson containment glow in `js/cyclotron.js`.
+  - Added Level 5 objective banner in `js/levels.js`.
+- **Files Changed:**
+  - `js/cyclotron.js`
+  - `js/levels.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - `node --check js/cyclotron.js && node --check js/levels.js` and `node tests/verify_mechanics.mjs` passed.
+- **Git Commit Information:**
+  - Commit message: `Phase-30: Level 5 Environment`
+- **Next Phase:**
+  - Phase 31 — Level 5 Advanced Solenoid Mechanics
 
 ## Phase 29: Level 4 Completion and Balancing
 - **Implemented Functionality:**
