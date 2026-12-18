@@ -4,7 +4,25 @@
 - **Phase 01 — Project Inspection and Setup:** Completed
 - **Phase 02 — HTML Canvas and Game Initialization:** Completed
 - **Phase 03 — Game Interface and HUD:** Completed
-- **Phase 04 — Core Game Engine:** Pending
+- **Phase 04 — Core Game Engine:** Completed
+- **Phase 05 — Cyclotron Containment Rings:** Pending
+
+## Phase 04: Core Game Engine
+- **Implemented Functionality:**
+  - Created `GameEngine` (`js/engine.js`) with `requestAnimationFrame` loop and clamped delta-time (`dt <= 0.05s`).
+  - Separated `update(dt)` and `render()` systems.
+  - Added `GAME_STATES` (`MENU`, `PLAYING`, `PAUSED`, `WIN`, `LOSE`) and `createInitialGameState(level)` custom state variables.
+  - Wired `GameEngine` into `js/main.js` with `Start Game` and `Menu` state transitions.
+- **Files Changed:**
+  - `js/engine.js`
+  - `js/main.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on `js/canvas.js`, `js/ui.js`, `js/engine.js`, and `js/main.js`.
+- **Git Commit Information:**
+  - Commit message: `Phase-04: Core Game Engine`
+- **Next Phase:**
+  - Phase 05 — Cyclotron Containment Rings
 
 ## Phase 03: Game Interface and HUD
 - **Implemented Functionality:**
