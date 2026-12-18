@@ -31,7 +31,22 @@
 - **Phase 28 — Level 4 Advanced Resource Management:** Completed
 - **Phase 29 — Level 4 Completion and Balancing:** Completed
 - **Phase 30 — Level 5 Environment and Layout:** Completed
-- **Phase 31 — Level 5 Advanced Solenoid Mechanics:** Pending
+- **Phase 31 — Level 5 Advanced Solenoid Mechanics:** Completed
+- **Phase 32 — Level 5 Particle and Friction Challenges:** Pending
+
+## Phase 31: Level 5 Advanced Solenoid Mechanics
+- **Implemented Functionality:**
+  - Configured Level 5 (`Ultimate Solenoid Challenge`) with tighter rhythmic timing (`0.85s` beat interval, `0.20s` timing window) in `js/rhythm.js`.
+  - Verified 8-unit solenoid selection (`1`–`8`), alignment, and on-beat pin-lock actuation.
+- **Files Changed:**
+  - `js/rhythm.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - `node --check js/rhythm.js` and `node tests/verify_mechanics.mjs` passed.
+- **Git Commit Information:**
+  - Commit message: `Phase-31: Level 5 Solenoid Mechanics`
+- **Next Phase:**
+  - Phase 32 — Level 5 Particle and Friction Challenges
 
 ## Phase 30: Level 5 Environment and Layout
 - **Implemented Functionality:**

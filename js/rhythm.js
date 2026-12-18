@@ -1,7 +1,7 @@
 export class RhythmController {
   constructor(level = 1) {
-    this.beatInterval = level === 1 ? 1.2 : 0.95;
-    this.windowHalf = level === 1 ? 0.28 : 0.22;
+    this.beatInterval = level === 1 ? 1.2 : level === 5 ? 0.85 : 0.95;
+    this.windowHalf = level === 1 ? 0.28 : level === 5 ? 0.20 : 0.22;
     this.phase = 0; // 0..beatInterval
     this.streak = 0;
     this.lastFeedback = '';
