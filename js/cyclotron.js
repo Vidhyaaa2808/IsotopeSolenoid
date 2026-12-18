@@ -15,7 +15,7 @@ export class CyclotronEnvironment {
 
   _createSolenoidUnits(level) {
     const count = level === 1 ? 4 : level === 5 ? 8 : 6;
-    const baseRadius = level === 1 ? 200 : 240;
+    const baseRadius = level === 1 ? 200 : level === 4 ? 250 : 240;
     const initialOffsets =
       level === 1
         ? [1, -1, 2, 0]
