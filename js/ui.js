@@ -1,9 +1,10 @@
 export class GameUI {
-  constructor({ onStartGame, onNextLevel, onRestartLevel } = {}) {
+  constructor({ onStartGame, onSelectLevel, onNextLevel, onRestartLevel } = {}) {
     this.menuOverlay = document.getElementById('menu-overlay');
     this.instructionsOverlay = document.getElementById('instructions-overlay');
     this.winOverlay = document.getElementById('win-overlay');
     this.loseOverlay = document.getElementById('lose-overlay');
+    this.levelSelectEl = document.getElementById('level-select');
     this.winTitle = document.getElementById('win-title');
     this.winStats = document.getElementById('win-stats');
     this.btnNextLevel = document.getElementById('btn-next-level');
@@ -24,9 +25,30 @@ export class GameUI {
     this.btnMenu = document.getElementById('btn-menu');
 
     this.onStartGame = onStartGame;
+    this.onSelectLevel = onSelectLevel;
     this.onNextLevel = onNextLevel;
     this.onRestartLevel = onRestartLevel;
     this._bindEvents();
+  }
+
+  renderLevelSelect(progression, maxLevels = 5) {
+    if (!this.levelSelectEl) return;
+    this.levelSelectEl.innerHTML = '';
+    for (let lvl = 1; lvl <= maxLevels; lvl++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const unlocked = progression.isUnlocked(lvl);
+      const completed = progression.isCompleted(lvl);
+      btn.className = `level-btn ${unlocked ? 'unlocked' : ''} ${completed ? 'completed' : ''}`;
+      btn.disabled = !unlocked;
+      btn.textContent = completed ? `L${lvl} ✓` : unlocked ? `L${lvl}` : `L${lvl} 🔒`;
+      btn.addEventListener('click', () => {
+        if (!unlocked) return;
+        this.hideAllOverlays();
+        this.onSelectLevel?.(lvl);
+      });
+      this.levelSelectEl.appendChild(btn);
+    }
   }
 
   _bindEvents() {

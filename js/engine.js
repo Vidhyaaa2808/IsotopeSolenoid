@@ -4,7 +4,7 @@ import { HalfLifeEnergySystem } from './energy.js';
 import { PulseResourceManager } from './resources.js';
 import { FrictionController } from './friction.js';
 import { ParticleTrailSystem } from './particles.js';
-import { getLevelConfig, renderTutorialHints } from './levels.js';
+import { getLevelConfig, renderTutorialHints, LevelProgression, MAX_LEVELS } from './levels.js';
 import { SoundFX } from './audio.js';
 import { VFXSystem } from './vfx.js';
 
@@ -17,15 +17,16 @@ export const GAME_STATES = {
 };
 
 export function createInitialGameState(level = 1) {
+  const cfg = getLevelConfig(level);
   return {
     level,
-    levelLabel: level === 1 ? 'LEVEL 01 // TUTORIAL' : 'LEVEL 02 // FINALE',
+    levelLabel: cfg.label,
     energyPct: 100,
-    pulses: 6,
-    maxPulses: 6,
+    pulses: cfg.maxPulses,
+    maxPulses: cfg.maxPulses,
     frictionState: 'HIGH',
     locksUnlocked: 0,
-    locksTotal: level === 1 ? 4 : 6,
+    locksTotal: cfg.solenoidCount,
     elapsedTime: 0,
   };
 }
@@ -35,6 +36,7 @@ export class GameEngine {
     this.gameCanvas = gameCanvas;
     this.gameUI = gameUI;
     this.state = GAME_STATES.MENU;
+    this.progression = new LevelProgression();
     this.gameState = createInitialGameState(1);
     this.cyclotron = new CyclotronEnvironment(
       this.gameCanvas.logicalWidth / 2,
@@ -139,6 +141,8 @@ export class GameEngine {
 
     if (this.cyclotron.pinLocks.isAllUnlocked()) {
       this.state = GAME_STATES.WIN;
+      this.progression.completeLevel(this.gameState.level);
+      this.gameUI.renderLevelSelect(this.progression, MAX_LEVELS);
       this.sfx.playWin();
       this.gameUI.showWinScreen(this.gameState.level, this.gameState.elapsedTime);
     }

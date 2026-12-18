@@ -1,22 +1,86 @@
-export function getLevelConfig(level) {
-  if (level === 1) {
-    return {
-      level: 1,
-      label: 'LEVEL 01 // TUTORIAL',
-      halfLifeSeconds: 35,
-      maxPulses: 6,
-      rechargeInterval: 3.5,
-      trailDelaySeconds: 6.0,
-    };
-  }
-  return {
+export const MAX_LEVELS = 5;
+
+export const LEVEL_CONFIGS = {
+  1: {
+    level: 1,
+    name: 'Controlled Tutorial',
+    label: 'LEVEL 01 // TUTORIAL',
+    halfLifeSeconds: 35,
+    maxPulses: 6,
+    rechargeInterval: 3.5,
+    trailDelaySeconds: 6.0,
+    solenoidCount: 4,
+  },
+  2: {
     level: 2,
+    name: 'High-Pressure Finale',
     label: 'LEVEL 02 // FINALE',
     halfLifeSeconds: 25,
     maxPulses: 6,
     rechargeInterval: 4.2,
     trailDelaySeconds: 0,
-  };
+    solenoidCount: 6,
+  },
+  3: {
+    level: 3,
+    name: 'Advanced Solenoid Control',
+    label: 'LEVEL 03 // ADVANCED SOLENOID',
+    halfLifeSeconds: 24,
+    maxPulses: 6,
+    rechargeInterval: 4.3,
+    trailDelaySeconds: 0,
+    solenoidCount: 6,
+  },
+  4: {
+    level: 4,
+    name: 'Particle Interference',
+    label: 'LEVEL 04 // PARTICLE INTERFERENCE',
+    halfLifeSeconds: 22,
+    maxPulses: 6,
+    rechargeInterval: 4.5,
+    trailDelaySeconds: 0,
+    solenoidCount: 6,
+  },
+  5: {
+    level: 5,
+    name: 'Ultimate Solenoid Challenge',
+    label: 'LEVEL 05 // ULTIMATE CHALLENGE',
+    halfLifeSeconds: 20,
+    maxPulses: 6,
+    rechargeInterval: 4.8,
+    trailDelaySeconds: 0,
+    solenoidCount: 8,
+  },
+};
+
+export function getLevelConfig(level) {
+  return LEVEL_CONFIGS[level] || LEVEL_CONFIGS[1];
+}
+
+export class LevelProgression {
+  constructor() {
+    this.unlockedLevel = 1;
+    this.completedLevels = new Set();
+  }
+
+  isUnlocked(level) {
+    return level >= 1 && level <= this.unlockedLevel;
+  }
+
+  isCompleted(level) {
+    return this.completedLevels.has(level);
+  }
+
+  completeLevel(level) {
+    this.completedLevels.add(level);
+    if (level >= this.unlockedLevel && level < MAX_LEVELS) {
+      this.unlockedLevel = level + 1;
+    }
+  }
+
+  getNextLevel(level) {
+    return level < MAX_LEVELS ? level + 1 : 1;
+  }
 }
 
 export function renderTutorialHints(ctx, gameState, cyclotron) {

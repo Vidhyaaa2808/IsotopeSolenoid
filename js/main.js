@@ -16,8 +16,11 @@ function initGame() {
     onStartGame: () => {
       engine?.startNewGame(1);
     },
+    onSelectLevel: (lvl) => {
+      engine?.startNewGame(lvl);
+    },
     onNextLevel: () => {
-      const next = engine?.gameState.level === 1 ? 2 : 1;
+      const next = engine ? engine.progression.getNextLevel(engine.gameState.level) : 1;
       engine?.startNewGame(next);
     },
     onRestartLevel: () => {
@@ -26,6 +29,7 @@ function initGame() {
   });
 
   engine = new GameEngine({ gameCanvas, gameUI });
+  gameUI.renderLevelSelect(engine.progression, 5);
   gameUI.updateHUD(engine.gameState);
   engine.start();
 
