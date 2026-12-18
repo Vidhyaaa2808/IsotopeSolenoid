@@ -5,6 +5,7 @@ import { FrictionController, FRICTION_STATES } from '../js/friction.js';
 import { CyclotronEnvironment } from '../js/cyclotron.js';
 import { RhythmController } from '../js/rhythm.js';
 import { ParticleTrailSystem } from '../js/particles.js';
+import { LevelProgression } from '../js/levels.js';
 
 // 1. Half-life energy decay
 const energy = new HalfLifeEnergySystem({ maxEnergy: 100, halfLifeSeconds: 10 });
@@ -51,4 +52,15 @@ const particles = new ParticleTrailSystem(640, 360, 1);
 const headAngle = particles.trails[0].angle;
 assert.equal(particles.isRouteBlocked(headAngle), true, 'Should detect route blocked at trail head');
 
-console.log('ALL PHASE 19 MECHANIC TESTS PASSED');
+// 7. Five-level progression & Level 3 layout
+const prog = new LevelProgression();
+assert.equal(prog.isUnlocked(1), true);
+assert.equal(prog.isUnlocked(4), false);
+prog.completeLevel(1);
+prog.completeLevel(2);
+prog.completeLevel(3);
+assert.equal(prog.isUnlocked(4), true, 'Level 4 should unlock after completing Level 3');
+const cyclo3 = new CyclotronEnvironment(640, 360, 3);
+assert.equal(cyclo3.solenoidUnits.length, 6);
+
+console.log('ALL MECHANIC TESTS PASSED');

@@ -106,13 +106,14 @@ export class GameUI {
   showWinScreen(level, elapsedTime) {
     this.hideAllOverlays();
     if (this.winTitle) {
-      this.winTitle.textContent = level === 1 ? 'LEVEL 01 COMPLETE' : 'VICTORY // FINALE CLEARED';
+      this.winTitle.textContent =
+        level < 5 ? `LEVEL 0${level} COMPLETE` : 'VICTORY // ALL 5 LEVELS CLEARED';
     }
     if (this.winStats) {
       this.winStats.textContent = `All pin-locks actuated in ${elapsedTime.toFixed(1)}s.`;
     }
     if (this.btnNextLevel) {
-      this.btnNextLevel.textContent = level === 1 ? 'NEXT LEVEL' : 'PLAY AGAIN';
+      this.btnNextLevel.textContent = level < 5 ? 'NEXT LEVEL' : 'PLAY AGAIN';
     }
     this.winOverlay?.classList.remove('hidden');
   }
