@@ -9,12 +9,71 @@
 <body>
   <div id="app">
     <header class="app-header">
-      <h1>G1088: ISOTOPE SOLENOID</h1>
-      <span class="badge">PHASE 02 // CANVAS INIT</span>
+      <div class="brand">
+        <h1>G1088: ISOTOPE SOLENOID</h1>
+        <span id="level-indicator" class="badge">LEVEL 01 // TUTORIAL</span>
+      </div>
+      <div id="hud-bar" class="hud-bar" aria-live="polite">
+        <div class="hud-item">
+          <span class="hud-label">HALF-LIFE ENERGY</span>
+          <div class="energy-track">
+            <div id="hud-energy-fill" class="energy-fill" style="width: 100%"></div>
+          </div>
+          <span id="hud-energy-text" class="hud-value">100%</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">PULSES</span>
+          <span id="hud-pulses" class="hud-value">6 / 6</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">FRICTION</span>
+          <span id="hud-friction" class="hud-value state-high">HIGH</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">PIN-LOCKS</span>
+          <span id="hud-locks" class="hud-value">0 / 4</span>
+        </div>
+        <button id="btn-menu" class="btn btn-secondary" type="button">MENU</button>
+      </div>
     </header>
+
     <main class="stage" id="stage">
       <div class="canvas-frame">
         <canvas id="game-canvas" aria-label="Isotope Solenoid Game Canvas"></canvas>
+
+        <!-- Main Menu Overlay -->
+        <section id="menu-overlay" class="overlay" aria-label="Main Menu">
+          <div class="panel">
+            <p class="panel-eyebrow">CYCLOTRON CONTAINMENT SYSTEM // G1088</p>
+            <h2>ISOTOPE SOLENOID</h2>
+            <p class="panel-desc">
+              Pulse magnetic plungers in rapid rhythmic sequences to actuate pin-locks
+              across containment rings before decaying particle trails block the route.
+            </p>
+            <div class="panel-actions">
+              <button id="btn-start" class="btn btn-primary" type="button">START GAME</button>
+              <button id="btn-instructions" class="btn btn-secondary" type="button">INSTRUCTIONS</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions Overlay -->
+        <section id="instructions-overlay" class="overlay hidden" aria-label="Instructions">
+          <div class="panel panel-wide">
+            <p class="panel-eyebrow">OPERATOR BRIEFING</p>
+            <h2>CONTROLS &amp; MECHANICS</h2>
+            <ul class="instructions-list">
+              <li><strong>Solenoid Alignment:</strong> Click or select solenoid units to align them with target pin-locks.</li>
+              <li><strong>Magnetic Plungers:</strong> Pulse plungers in rapid rhythmic sequences to actuate pin-locks.</li>
+              <li><strong>Half-Life Energy:</strong> Pulse energy decays over time; manage available pulses carefully.</li>
+              <li><strong>Room Friction:</strong> Alternate between <em>High-Friction</em> and <em>Zero-Friction</em> states to navigate safely.</li>
+              <li><strong>Particle Trails:</strong> Avoid decaying particle trails that cycle and block containment routes.</li>
+            </ul>
+            <div class="panel-actions">
+              <button id="btn-back-menu" class="btn btn-primary" type="button">BACK TO MENU</button>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   </div>

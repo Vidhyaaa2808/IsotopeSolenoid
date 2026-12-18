@@ -27,10 +27,18 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   padding: 10px 20px;
   background: #0d1526;
   border-bottom: 1px solid #1e3356;
   flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .app-header h1 {
@@ -40,12 +48,62 @@ body {
 }
 
 .badge {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   padding: 4px 10px;
   border: 1px solid #2dd4bf;
   border-radius: 4px;
   color: #2dd4bf;
   background: rgba(45, 212, 191, 0.1);
+  letter-spacing: 0.08em;
+}
+
+.hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+}
+
+.hud-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-value.state-high {
+  color: #fbbf24;
+}
+
+.hud-value.state-zero {
+  color: #38bdf8;
+}
+
+.energy-track {
+  width: 96px;
+  height: 8px;
+  background: #17253d;
+  border: 1px solid #2a4365;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.energy-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2dd4bf, #38bdf8);
+  transition: width 0.15s ease-out;
 }
 
 .stage {
@@ -72,4 +130,113 @@ body {
   border: 1px solid #1e3356;
   border-radius: 8px;
   box-shadow: 0 0 32px rgba(45, 212, 191, 0.12);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 11, 20, 0.82);
+  backdrop-filter: blur(4px);
+  z-index: 10;
+  padding: 20px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  width: 100%;
+  max-width: 480px;
+  padding: 28px 32px;
+  background: #0d1526;
+  border: 1px solid #2dd4bf;
+  border-radius: 10px;
+  box-shadow: 0 0 40px rgba(45, 212, 191, 0.18);
+  text-align: center;
+}
+
+.panel-wide {
+  max-width: 600px;
+  text-align: left;
+}
+
+.panel-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: #5eead4;
+  margin-bottom: 8px;
+}
+
+.panel h2 {
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+  margin-bottom: 12px;
+}
+
+.panel-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #94a3b8;
+  margin-bottom: 24px;
+}
+
+.instructions-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.instructions-list strong {
+  color: #5eead4;
+}
+
+.panel-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: #2dd4bf;
+  color: #07131d;
+}
+
+.btn-primary:hover {
+  background: #5eead4;
+}
+
+.btn-secondary {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
+.btn-secondary:hover {
+  background: rgba(56, 189, 248, 0.22);
 }
