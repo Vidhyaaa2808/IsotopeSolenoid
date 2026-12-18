@@ -79,7 +79,15 @@ export class GameEngine {
       const step = unit.alignmentStep > 0 ? -1 : 1;
       this.cyclotron.rotateUnit(hitIndex, step);
     } else {
-      this.cyclotron.pulseUnit(hitIndex);
+      this._triggerPulse(hitIndex);
+    }
+  }
+
+  _triggerPulse(unitIndex) {
+    const result = this.cyclotron.pulseUnit(unitIndex);
+    if (result.unlocked) {
+      this.gameState.locksUnlocked = this.cyclotron.pinLocks.getUnlockedCount();
+      this.gameUI.updateHUD(this.gameState);
     }
   }
 
@@ -93,7 +101,7 @@ export class GameEngine {
     } else if (key === 'Tab') {
       this.cyclotron.selectUnit((this.cyclotron.selectedIndex + 1) % count);
     } else if (key === ' ' || key === 'Enter') {
-      this.cyclotron.pulseUnit(this.cyclotron.selectedIndex);
+      this._triggerPulse(this.cyclotron.selectedIndex);
     } else if (key >= '1' && key <= String(count)) {
       this.cyclotron.selectUnit(Number(key) - 1);
     }

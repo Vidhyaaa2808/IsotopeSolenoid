@@ -1,4 +1,5 @@
 import { MagneticPlunger } from './plunger.js';
+import { PinLockSystem } from './pinlock.js';
 
 export class CyclotronEnvironment {
   constructor(centerX, centerY, level = 1) {
@@ -9,6 +10,7 @@ export class CyclotronEnvironment {
     this.fieldRotation = 0;
     this.selectedIndex = 0;
     this.solenoidUnits = this._createSolenoidUnits(level);
+    this.pinLocks = new PinLockSystem(centerX, centerY, this.solenoidUnits);
   }
 
   _createSolenoidUnits(level) {
@@ -67,13 +69,15 @@ export class CyclotronEnvironment {
     for (const unit of this.solenoidUnits) {
       unit.plunger.update(dt);
     }
+    this.pinLocks.update(dt);
   }
 
   pulseUnit(index) {
     const unit = this.solenoidUnits[index];
-    if (!unit) return false;
+    if (!unit) return { pulsed: false, unlocked: false };
     unit.plunger.triggerPulse();
-    return true;
+    const unlocked = this.pinLocks.tryActuate(index, unit.alignmentStep === 0);
+    return { pulsed: true, unlocked };
   }
 
   render(ctx) {
@@ -126,6 +130,9 @@ export class CyclotronEnvironment {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('CORE', centerX, centerY);
+
+    // Pin-locks on inner ring
+    this.pinLocks.render(ctx);
 
     // Individual solenoid units
     this.solenoidUnits.forEach((unit) => {
