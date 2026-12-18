@@ -110,7 +110,10 @@ export class GameUI {
         level < 5 ? `LEVEL 0${level} COMPLETE` : 'VICTORY // ALL 5 LEVELS CLEARED';
     }
     if (this.winStats) {
-      this.winStats.textContent = `All pin-locks actuated in ${elapsedTime.toFixed(1)}s.`;
+      this.winStats.textContent =
+        level < 5
+          ? `All pin-locks actuated in ${elapsedTime.toFixed(1)}s.`
+          : `All 5 levels cleared (L1 ✓ L2 ✓ L3 ✓ L4 ✓ L5 ✓) in ${elapsedTime.toFixed(1)}s — Cyclotron Containment Mastered!`;
     }
     if (this.btnNextLevel) {
       this.btnNextLevel.textContent = level < 5 ? 'NEXT LEVEL' : 'PLAY AGAIN';
