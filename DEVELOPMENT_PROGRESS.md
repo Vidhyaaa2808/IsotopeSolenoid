@@ -11,7 +11,24 @@
 - **Phase 08 — Pin-Lock Mechanism:** Completed
 - **Phase 09 — Rhythmic Activation Mechanics:** Completed
 - **Phase 10 — Half-Life Energy System:** Completed
-- **Phase 11 — Pulse-Driven Resource Management:** Pending
+- **Phase 11 — Pulse-Driven Resource Management:** Completed
+- **Phase 12 — Room Friction Mechanics:** Pending
+
+## Phase 11: Pulse-Driven Resource Management
+- **Implemented Functionality:**
+  - Created `PulseResourceManager` (`js/resources.js`) with pulse generation/recharge timer, consumption checks, and `NO PULSES AVAILABLE` feedback.
+  - Connected pulse availability to `GameEngine._triggerPulse()` (`js/engine.js`), preventing plunger activation when pulses are 0 and restoring `+8` energy on on-beat pin-lock actuation.
+  - Added pulse recharge bar rendering on the canvas and live pulse count updates in the HUD.
+- **Files Changed:**
+  - `js/resources.js`
+  - `js/engine.js`
+  - `DEVELOPMENT_PROGRESS.md`
+- **Tests Performed:**
+  - Verified JavaScript syntax with `node --check` on all JS modules.
+- **Git Commit Information:**
+  - Commit message: `Phase-11: Pulse Resource Management`
+- **Next Phase:**
+  - Phase 12 — Room Friction Mechanics
 
 ## Phase 10: Half-Life Energy System
 - **Implemented Functionality:**
